@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTX HAMZA Dashboard</title>
+    <style>
+        /* CSS Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000, #0a0a1a, #0d1b2a);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px; 
+            margin: 0 auto;
+        }
+
+        /* الشريط العلوي فارغ لتنفيذ الطلب */
+        .nav-bar {
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            background: linear-gradient(145deg, rgba(13, 27, 42, 0.95), rgba(0, 0, 0, 0.9));
+            border-radius: 15px;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+            height: 50px; 
+            padding: 0 25px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: linear-gradient(145deg, rgba(13, 27, 42, 0.95), rgba(0, 0, 0, 0.9));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffa500, #ff8c00, transparent);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #ffa500, #ff8c00, #ffd700); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #ffd700;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, rgba(13, 27, 42, 0.95), rgba(0, 0, 0, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 165, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+            filter: drop-shadow(0 0 10px rgba(255, 165, 0, 0.5));
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            color: #ffa500;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffd700;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            background: rgba(13, 27, 42, 0.8);
+            color: white;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-align: right; 
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+        }
+
+        .response-area {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 165, 0, 0.15);
+            min-height: 80px;
+        }
+
+        .response-title {
+            color: #ffa500;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-align: right; 
+        }
+
+        .response-content {
+            color: #ffd700;
+            white-space: pre-wrap;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            text-align: right; 
+        }
+
+        .success { color: #10b981; }
+        .error { color: #ff4757; }
+        .loading { color: #fbbf24; }
+
+        .emotes-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .emote-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 8px;
+            background: rgba(13, 27, 42, 0.8);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ffd700;
+            font-size: 0.75em;
+        }
+
+        .emote-btn.active {
+            background: rgba(255, 165, 0, 0.2);
+            border-color: #ffa500;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .emote-btn img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 8px rgba(255, 165, 0, 0.3));
+        }
+
+        /* ---------------------------------- */
+        /* ستايلات الأزرار الجديدة في الأسفل */
+        /* ---------------------------------- */
+        .bottom-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(13, 27, 42, 0.9);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 165, 0, 0.2);
+        }
+        
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: white;
+            gap: 10px;
+        }
+
+        .action-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 165, 0, 0.3);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff4757, #c0392b);
+        }
+
+        .btn-telegram-contact {
+            background: linear-gradient(135deg, #0088cc, #005f96); 
+        }
+        
+        .btn-telegram-group {
+            background: linear-gradient(135deg, #00bfff, #0088cc); 
+        }
+        
+        .telegram-icon {
+            font-size: 1.3em;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: rgba(255, 215, 0, 0.6);
+            font-size: 0.95em;
+            border-top: 1px solid rgba(255, 165, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            </div>
+
+        <script>
+            function logout() {
+                localStorage.removeItem('vipToken');
+                localStorage.removeItem('vipUser');
+                alert('تم تسجيل الخروج بنجاح');
+                // توجيه المستخدم مباشرة إلى صفحة تسجيل الدخول أو الصفحة الرئيسية
+                window.location.href = '/vip/login'; 
+            }
+        </script>
+
+        <header>
+            <h1>GTX HAMZA Dashboard</h1>
+            <p class="tagline">أدوات مميزة للتحكم في رقصات فري فاير (Free Fire)</p>
+        </header>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-icon" style="color:#ffa500;">茶</div>
+                    <div class="card-title">نظام الرقص الحقيقي (Real Dance System)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>رمز الفريق (Team Code)</label>
+                    <input type="text" id="teamCodeDance" placeholder="أدخل رمز الفريق" maxlength="10">
+                </div>
+                
+                <div class="form-group">
+                    <label>معرفات اللاعبين للرقص (Player IDs - حتى 8)</label>
+                    <div class="uid-grid">
+                        <input type="text" id="uid1" placeholder="معرف اللاعب 1">
+                        <input type="text" id="uid2" placeholder="معرف اللاعب 2">
+                        <input type="text" id="uid3" placeholder="معرف اللاعب 3">
+                        <input type="text" id="uid4" placeholder="معرف اللاعب 4">
+                        <input type="text" id="uid5" placeholder="معرف اللاعب 5">
+                        <input type="text" id="uid6" placeholder="معرف اللاعب 6">
+                        <input type="text" id="uid7" placeholder="معرف اللاعب 7">
+                        <input type="text" id="uid8" placeholder="معرف اللاعب 8">
+                    </div>
+                </div>
+
+                <input type="hidden" id="danceNumber" value="909050013">
+
+                <div class="form-group" style="margin-top: 30px;">
+                    <label>اختر رقصة (Dance Emote)</label>
+                    <div class="emotes-selector" id="emotesSelector"></div>
+                </div>
+                
+                <div class="response-area">
+                    <div class="response-title">الاستجابة (Response):</div>
+                    <div class="response-content" id="danceResponse">في انتظار الأمر...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-actions">
+
+            <a href="https://t.me/hamzavib" target="_blank" class="action-button btn-telegram-contact">
+                <span class="telegram-icon">✈️</span> التواصل مع المطور @hamzavib
+            </a>
+            
+            <a href="https://t.me/hamzavib_bot" target="_blank" class="action-button btn-telegram-group">
+                <span class="telegram-icon">👥</span> دخول جروب المطور
+            </a>
+
+            <button onclick="logout()" class="action-button btn-logout">
+                ❌ تسجيل الخروج
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>خدمات Free Fire لـ GTX HAMZA | أدوات الألعاب المميزة</p>
+        </div>
+    </div>
+
+    <script>
+        // *** الجزء الخاص بـ JavaScript ***
+        let apiToken = null;
+        const API_BASE = window.location.origin + '/api';
+
+        window.addEventListener('load', () => {
+            const vipToken = localStorage.getItem('vipToken');
+            if (!vipToken) {
+                alert('الرجاء تسجيل الدخول للوصول إلى خدمات GTX HAMZA');
+                window.location.href = '/vip/login';
+                return;
+            }
+            loadEmotesData().then(() => initAPI());
+        });
+
+        let emotes = [];
+
+        async function loadEmotesData() {
+            try {
+                const response = await fetch('/emotes_data.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    emotes = data.map(e => ({id: e.id, n: e.name, img: e.image}));
+                }
+            } catch(e) {
+                console.log('Using fallback emotes');
+            }
+
+            if (emotes.length === 0) {
+                // Fallback Emotes (Same as your original file)
+                emotes = [
+                    {id:'909050013',n:'Blade from Heart'},{id:'909050014',n:'Map Read'},{id:'909050015',n:'Tomato Smash'},
+                    {id:'909050016',n:'Tactical Moveout'},{id:'909050017',n:'Bunny Wiggle'},{id:'909050018',n:'Flaming Heart'},
+                    {id:'909050019',n:'Rain or Shine'},{id:'909050020',n:'Sholay'},{id:'909050021',n:'Peak Points'},
+                    {id:'909051001',n:'Prismatic Flight'},{id:'909051002',n:'Gather Around'},{id:'909051003',n:'Rain of Spikes'},
+                    {id:'909051004',n:'Shower Time'},{id:'909051005',n:'Boss Energy'},{id:'909051006',n:'Double Holster'},
+                    {id:'909051007',n:'Finger Guns'},{id:'909051008',n:'Shivering'},{id:'909051009',n:'Triple Shush'},
+                    {id:'909051010',n:'On Motorbike'},{id:'909051011',n:'Twisted Stare'},{id:'909051012',n:'Celestial Shot'},
+                    {id:'909051013',n:'Red Petals'},{id:'909051014',n:'Puffer Ride'},{id:'909051015',n:"Can't Stop Laughing"},
+                    {id:'909051016',n:'Crowned Glory'},{id:'909051017',n:'Choppy Co-op'},{id:'909051018',n:'Group Celebration'},
+                    {id:'909051019',n:'Unity Dance'},{id:'909051020',n:'Team Spirit'}
+                ];
+            }
+        }
+
+        async function initAPI() {
+            try {
+                const r = await fetch(`${API_BASE}/token`);
+                const d = await r.json();
+                apiToken = d.token;
+                loadEmotes();
+            } catch(e) {
+                console.error('API Error:', e);
+                showResponse('danceResponse', 'خطأ في اتصال API', 'error');
+            }
+        }
+
+        function loadEmotes() {
+            const sel = document.getElementById('emotesSelector');
+            sel.innerHTML = '';
+            let firstBtn = null;
+            emotes.forEach((e, idx) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'emote-btn';
+                const imageUrl = e.img ? e.img : `https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${e.id}.png`;
+                b.innerHTML = `<img src="${imageUrl}" alt="${e.n}" loading="lazy"><span>${e.n}</span>`;
+                b.onclick = (ev) => { ev.preventDefault(); selectEmote(e.id, b); };
+                sel.appendChild(b);
+                if (idx === 0) firstBtn = b;
+            });
+            // Select the first emote by default
+            if (firstBtn && emotes.length > 0) selectEmote(emotes[0].id, firstBtn);
+        }
+
+        function selectEmote(id, btn) {
+            document.querySelectorAll('.emote-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('danceNumber').value = id;
+            
+            // تنفيذ الرقصة مباشرة بعد الاختيار
+            executeDance();
+        }
+
+        function showResponse(id, msg, type) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.className = 'response-content ' + type;
+        }
+
+        async function executeDance() {
+            const tc = document.getElementById('teamCodeDance').value;
+            const dn = document.getElementById('danceNumber').value;
+            const uids = [];
+            for (let i = 1; i <= 8; i++) {
+                const uid = document.getElementById('uid' + i).value.trim();
+                if (uid) uids.push(uid);
+            }
+
+            if (!tc) { showResponse('danceResponse', 'الرجاء إدخال رمز الفريق!', 'error'); return; }
+            if (uids.length === 0) { showResponse('danceResponse', 'الرجاء إدخال معرف لاعب واحد على الأقل!', 'error'); return; }
+            if (!apiToken) { showResponse('danceResponse', 'API غير جاهز!', 'error'); return; }
+
+            showResponse('danceResponse', `جارٍ تنفيذ الرقص لـ ${uids.length} لاعب...`, 'loading');
+            try {
+                let url = `${API_BASE}/dance?dance_number=${dn}&team_code=${tc}`;
+                uids.forEach((uid, idx) => { url += `&uid${idx+1}=${uid}`; });
+
+                const r = await fetch(url, {
+                    method: 'GET',
+                    headers: { 'X-API-Token': apiToken }
+                });
+                const d = await r.json();
+                if (r.ok && d.status === 'success') {
+                    const apiMsg = d.api_response ? d.api_response.message : d.message;
+                    const info = `تم تنفيذ الرقص بنجاح!
+رمز الفريق: ${d.team_code}
+معرف الرقصة: ${d.dance_number}
+عدد اللاعبين: ${uids.length}
+رسالة API: ${apiMsg || 'نجاح'}`;
+                    showResponse('danceResponse', info, 'success');
+                } else {
+                    showResponse('danceResponse', `${d.error || 'فشل في التنفيذ'}`, 'error');
+                }
+            } catch(e) {
+                showResponse('danceResponse', `خطأ: ${e.message}`, 'error');
+            }
+        }
+        
+    </script>
+</body>
+</html>

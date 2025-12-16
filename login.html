@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTX HAMZA - تسجيل الدخول</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#000,#0a0a1a,#0d1b2a);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    padding:20px;
+}
+
+/* container */
+.login-container{
+    width:100%;
+    max-width:430px;
+}
+
+/* box */
+.login-box{
+    background:linear-gradient(145deg,rgba(13,27,42,.95),rgba(0,0,0,.9));
+    border:1px solid rgba(30,144,255,.35);
+    border-radius:22px;
+    padding:45px 35px;
+    box-shadow:0 15px 50px rgba(30,144,255,.25);
+    position:relative;
+    overflow:hidden;
+}
+
+.login-box::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg,transparent,#1e90ff,#00bfff,transparent);
+}
+
+/* header */
+.login-header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.login-header h1{
+    font-size:2.3em;
+    background:linear-gradient(135deg,#1e90ff,#00bfff,#87ceeb);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:8px;
+}
+
+.login-header p{
+    color:#87ceeb;
+    font-size:.95em;
+}
+
+/* form */
+.form-group{margin-bottom:22px;}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#1e90ff;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:15px 18px;
+    border-radius:12px;
+    border:1px solid rgba(30,144,255,.35);
+    background:rgba(13,27,42,.85);
+    color:#fff;
+    font-size:1em;
+    text-align:right;
+    transition:.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#1e90ff;
+    box-shadow:0 0 20px rgba(30,144,255,.35);
+}
+
+input::placeholder{
+    color:rgba(135,206,235,.55);
+}
+
+/* button */
+.login-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,#1e90ff,#0066cc);
+    color:#fff;
+    font-size:1.1em;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.35s;
+    box-shadow:0 8px 30px rgba(30,144,255,.5);
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 45px rgba(30,144,255,.65);
+}
+
+/* messages */
+.error-message,
+.success-message{
+    display:none;
+    padding:14px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-size:.95em;
+}
+
+.error-message{
+    color:#ff4757;
+    background:rgba(255,71,87,.12);
+    border:1px solid rgba(255,71,87,.4);
+}
+
+.success-message{
+    color:#10b981;
+    background:rgba(16,185,129,.12);
+    border:1px solid rgba(16,185,129,.4);
+}
+
+/* links */
+.links-section{
+    margin-top:35px;
+    text-align:center;
+}
+
+.links-section p{
+    margin-bottom:18px;
+    font-size:1.1em;
+    font-weight:600;
+    color:#87ceeb;
+}
+
+/* telegram button */
+.telegram-link{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    text-decoration:none;
+    color:#eaf7ff;
+    font-size:1.05em;
+    font-weight:600;
+    background:linear-gradient(135deg,#0088cc,#1e90ff);
+    box-shadow:0 8px 35px rgba(30,144,255,.5);
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.telegram-link::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:translateX(-100%);
+    transition:.6s;
+}
+
+.telegram-link:hover::before{
+    transform:translateX(100%);
+}
+
+.telegram-link:hover{
+    transform:translateY(-4px) scale(1.02);
+}
+
+/* icon */
+.telegram-icon{
+    width:26px;
+    height:26px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M20.665 3.73L2.934 10.53c-1.21.49-1.203 1.176-.222 1.476l4.55 1.42 10.53-6.65c.5-.33.96-.15.58.2L9.75 14.29l-.34 4.94c.5 0 .72-.23 1-.51l2.4-2.34 5 3.69c.92.51 1.58.25 1.81-.85L22 5.98c.33-1.35-.52-1.95-1.335-1.25z'/%3E%3C/svg%3E");
+    background-size:contain;
+    background-repeat:no-repeat;
+    filter:drop-shadow(0 0 6px #fff)
+           drop-shadow(0 0 12px #1e90ff);
+}
+
+/* home */
+.back-to-home{
+    display:block;
+    margin-top:20px;
+    color:#87ceeb;
+    text-decoration:none;
+    font-size:1em;
+}
+
+.back-to-home:hover{color:#1e90ff;}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+<div class="login-box">
+
+<div class="login-header">
+    <h1>GTX HAMZA</h1>
+    <p>أهلاً وسهلاً! افتح مزايا أسطورية 🎮</p>
+</div>
+
+<div class="error-message" id="errorMessage"></div>
+<div class="success-message" id="successMessage"></div>
+
+<form onsubmit="login(event)">
+    <div class="form-group">
+        <label>اسم المستخدم</label>
+        <input type="text" id="user" placeholder="أدخل اسم المستخدم" required>
+    </div>
+
+    <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="pass" placeholder="أدخل كلمة المرور" required>
+    </div>
+
+    <button class="login-btn">تسجيل الدخول</button>
+</form>
+
+<div class="links-section">
+    <p>انضم لمجموعة <span style="color:#1e90ff;">GTX HAMZA</span> من هنا 🚀</p>
+
+    <a href="https://t.me/GTXHAMZA" target="_blank" class="telegram-link">
+        <span class="telegram-icon"></span>
+        مجموعة GTX HAMZA الرسمية
+    </a>
+
+    <a href="https://t.me/hamzavib" target="_blank" class="telegram-link"
+       style="background:linear-gradient(135deg,#020617,#0f172a);">
+        <span class="telegram-icon"></span>
+        الدعم الفني فقط — @hamzavib
+    </a>
+
+    <a href="/" class="back-to-home">العودة إلى الصفحة الرئيسية</a>
+</div>
+
+</div>
+</div>
+
+<script>
+function showError(msg){
+    const err = document.getElementById("errorMessage");
+    err.innerText = msg;
+    err.style.display = "block";
+    document.getElementById("successMessage").style.display = "none";
+}
+
+function showSuccess(msg){
+    const ok = document.getElementById("successMessage");
+    ok.innerText = msg;
+    ok.style.display = "block";
+    document.getElementById("errorMessage").style.display = "none";
+}
+
+async function login(e){
+    e.preventDefault();
+
+    const username = document.getElementById("user").value.trim();
+    const password = document.getElementById("pass").value.trim();
+    const btn = document.querySelector(".login-btn");
+
+    if(!username || !password){
+        showError("من فضلك املأ جميع الحقول");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "جارٍ التحقق...";
+
+    try{
+        const res = await fetch("/api/login",{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body:JSON.stringify({
+                username: username,
+                password: password
+            })
+        });
+
+        const data = await res.json();
+
+        if(res.ok && data.success){
+            showSuccess("تم تسجيل الدخول بنجاح 🔥");
+
+            localStorage.setItem("vipToken", data.token);
+            localStorage.setItem("vipUser", username);
+
+            setTimeout(()=>{
+                window.location.href = "/vip/dashboard";
+            }, 800);
+
+        }else{
+            showError(data.message || "بيانات الدخول غير صحيحة");
+        }
+
+    }catch(err){
+        showError("خطأ في الاتصال بالسيرفر");
+    }
+
+    btn.disabled = false;
+    btn.innerText = "تسجيل الدخول";
+}
+</script>
+</body>
+</html>
